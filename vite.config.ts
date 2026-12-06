@@ -169,8 +169,10 @@ function vitePluginPublicPlatformConfig(): Plugin {
 }
 
 const plugins = [vitePluginPublicPlatformConfig(), react(), tailwindcss(), jsxLocPlugin(), vitePluginManusDebugCollector()];
+const isGitHubPages = process.env.GITHUB_PAGES === "true";
 
 export default defineConfig({
+  base: isGitHubPages ? "/Squad-Material/" : "/",
   plugins,
   resolve: {
     alias: {
@@ -183,7 +185,7 @@ export default defineConfig({
   root: path.resolve(import.meta.dirname, "client"),
   publicDir: path.resolve(import.meta.dirname, "client", "public"),
   build: {
-    outDir: path.resolve(import.meta.dirname, "dist/public"),
+    outDir: path.resolve(import.meta.dirname, isGitHubPages ? "docs" : "dist/public"),
     emptyOutDir: true,
   },
   server: {
